@@ -22,13 +22,12 @@ class AsiCoffeeApp extends StatelessWidget {
   }
 }
 
-// MODEL
 class Coffee {
   final String name;
   final double price;
   final String image;
   final String category;
-  final bool isFeatured; // 🔥 DIFERENCIAL
+  final bool isFeatured;
 
   bool isFavorite;
 
@@ -62,7 +61,7 @@ class _HomePageState extends State<HomePage> {
       price: 8.50,
       image: 'assets/images/cappuccino.jpg',
       category: 'Cremoso',
-      isFeatured: true, // ⭐ Destaque EJ
+      isFeatured: true,
     ),
     Coffee(
       name: 'Latte',
@@ -110,7 +109,7 @@ class _HomePageState extends State<HomePage> {
               padding: const EdgeInsets.all(12),
               child: Row(
                 children: [
-                  // IMAGEM
+
                   ClipRRect(
                     borderRadius: BorderRadius.circular(12),
                     child: Image.asset(
@@ -122,7 +121,6 @@ class _HomePageState extends State<HomePage> {
                   ),
                   const SizedBox(width: 12),
 
-                  // INFO
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,7 +135,6 @@ class _HomePageState extends State<HomePage> {
                               ),
                             ),
 
-                            // ⭐ BADGE DIFERENCIAL
                             if (coffee.isFeatured)
                               Container(
                                 margin: const EdgeInsets.only(left: 8),
@@ -181,7 +178,6 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
 
-                  // FAVORITO
                   IconButton(
                     icon: Icon(
                       coffee.isFavorite
